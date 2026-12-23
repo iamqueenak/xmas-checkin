@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>金剛家族 x 洋芋片 聖誕派對｜報到</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>
+  :root{
+    --bg:#FBF7F2; --card:#fff; --ink:#2B2620; --muted:#8A7F72; --line:#EDE3D6;
+    --brand:#C62D3F; --brand-d:#A01F2F; --ok:#1E7A4C; --ok-bg:#E3F2E8; --done:#1E7A4C; --done-bg:#E3F2E8;
+    --warn:#C9821C; --warn-bg:#FBE8EA; --bad:#B3261E; --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;}
+  .wrap{max-width:600px;margin:0 auto;padding:12px 14px 40px}
+  button{font:inherit;border:0;cursor:pointer;color:inherit}
+  .hide{display:none!important}
+
+  /* 登入 */
+  .login{text-align:center;padding-top:20px}
+  .login h1{font-size:21px;margin:6px 0 4px;line-height:1.4}
+  .login .hint{color:var(--muted);margin-bottom:18px}
+  .dots{display:flex;gap:14px;justify-content:center;margin-bottom:10px}
+  .dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);display:block}
+  .dots i.on{background:var(--ink)}
+  .dots.shake{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .loginerr{color:var(--bad);min-height:22px;font-size:15px}
+  .pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px;justify-content:center;margin-top:10px}
+  .pad button{height:76px;border-radius:50%;background:#fff;font-size:30px;font-weight:600;box-shadow:0 2px 0 var(--line)}
+  .pad button:active{background:var(--line)}
+  .pad .blank{background:transparent;box-shadow:none}
+
+  /* 上方列 */
+  .top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .top .who{font-weight:700;font-size:16px}
+  .badge{font-size:12px;padding:3px 9px;border-radius:99px;background:#FBE8EA;color:var(--brand-d)}
+  .badge.admin{background:var(--ink);color:#fff}
+  .sync{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .sync i{width:9px;height:9px;border-radius:50%;background:var(--ok);display:block}
+  .sync.bad{color:var(--bad);font-weight:600}.sync.bad i{background:var(--bad)}
+  .logout{font-size:15px;font-weight:700;color:var(--brand-d);background:#fff;border:2px solid var(--brand);padding:8px 18px;border-radius:99px;min-height:40px}
+  .logout:active{background:#FBE8EA}
+  .gchips{flex-wrap:wrap}
+  .gchips .chip{font-size:13px;padding:6px 12px}
+  .tgh .gp{display:inline-block;font-style:normal;background:var(--ink);color:#fff;font-size:12px;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px}
+  .grp{border-radius:14px;padding:12px 14px;background:#FBF6EF;margin-top:10px;border-left:6px solid var(--brand)}
+  .grp.full{background:var(--ok-bg);border-left-color:var(--ok)}
+  .grp .gh{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:17px}
+  .grp .gh small{font-size:15px;font-variant-numeric:tabular-nums}
+  .grp .gbar{height:8px;background:#EDE3D6;border-radius:99px;overflow:hidden;margin:8px 0}
+  .grp .gbar i{display:block;height:100%;background:var(--ok)}
+  .grp .gm{font-size:13px;color:var(--muted);line-height:1.7}
+  .grp .gm b{color:var(--brand-d);font-weight:700}
+  .grp .self{font-size:12px;color:var(--muted);margin-top:4px}
+  .title{font-size:20px;font-weight:800;margin:2px 0 10px}
+
+  .tabs{display:flex;background:#F1E8DC;border-radius:12px;padding:4px;margin-bottom:12px}
+  .tabs button{flex:1;padding:9px;border-radius:9px;font-size:15px;font-weight:600;color:var(--muted);background:none}
+  .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+  .stat{background:#fff;border-radius:14px;padding:10px 6px;text-align:center;box-shadow:0 1px 0 var(--line)}
+  .stat .v{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .sub{font-size:13px;color:var(--muted);text-align:center;margin:0 0 4px}
+
+  .search{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+  .search input{width:100%;font-size:22px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);outline:none;background:#fff}
+  .search input:focus{border-color:var(--brand)}
+  .chips{display:flex;gap:6px;margin-top:8px}
+  .chip{white-space:nowrap;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:14px}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px;margin-top:8px;box-shadow:0 1px 0 var(--line);border-left:6px solid var(--line)}
+  .row.s-done{border-left-color:var(--done);background:#F3FAF5}
+  .row .n{font-size:28px;font-weight:800;width:50px;text-align:center;font-variant-numeric:tabular-nums}
+  .row .info{flex:1;min-width:0}
+  .row .ln{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .kn{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .ct{font-size:13px;margin-top:3px}
+  .row .st{font-size:12px;margin-top:3px;font-weight:600;color:var(--done)}
+  .row .nt{font-size:12px;margin-top:3px;color:var(--bad);font-weight:600}
+  .tb{display:inline-block;background:var(--warn-bg);color:var(--brand-d);border-radius:6px;padding:1px 7px;font-size:13px;font-weight:700;margin-top:4px}
+  .act{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .go{min-width:88px;padding:10px 8px;border-radius:12px;background:var(--ok);color:#fff;font-weight:700;font-size:14px;line-height:1.25}
+  .go b{display:block;font-size:24px}
+  .go[disabled]{opacity:.55}
+  .bandsDone{min-width:88px;padding:8px;border-radius:12px;background:var(--done-bg);color:var(--done);font-weight:700;font-size:13px;text-align:center;line-height:1.25}
+  .bandsDone b{display:block;font-size:22px}
+  .notyet{min-width:88px;padding:12px 8px;border-radius:12px;background:#F1E8DC;color:var(--muted);font-weight:700;font-size:14px;text-align:center}
+  /* 長按取消 */
+  .hold{position:relative;overflow:hidden;min-width:88px;padding:7px 6px;border-radius:10px;background:#fff;border:1.5px solid #E9C9C3;color:var(--bad);font-size:12px;font-weight:600;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
+  .hold span{position:relative;z-index:1}
+  .hold::before{content:"";position:absolute;inset:0;background:#F9DCD7;transform:scaleX(0);transform-origin:left}
+  .hold.pressing::before{transform:scaleX(1);transition:transform 1s linear}
+  .empty{text-align:center;color:var(--muted);padding:30px}
+  .tgh{display:flex;align-items:baseline;justify-content:space-between;margin:16px 4px 2px;font-weight:800;font-size:16px;color:var(--brand-d)}
+  .tgh small{font-size:12px;font-weight:600;color:var(--muted)}
+
+  /* 總覽 */
+  .panel{background:#fff;border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 1px 0 var(--line)}
+  .panel h3{margin:0 0 10px;font-size:16px}
+  .big{display:flex;align-items:baseline;gap:6px}
+  .big b{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
+  .bar{height:14px;border-radius:99px;background:#F1E8DC;overflow:hidden;margin:8px 0 6px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#3FA36B);border-radius:99px;transition:width .4s}
+  .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .kv div{background:#FBF6EF;border-radius:12px;padding:8px;text-align:center}
+  .kv b{display:block;font-size:20px}
+  .kv small{color:var(--muted)}
+  .staffrow{display:flex;align-items:center;gap:10px;margin:8px 0}
+  .staffrow .nm{width:84px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .staffrow .sb{flex:1;height:12px;background:#F1E8DC;border-radius:99px;overflow:hidden}
+  .staffrow .sb i{display:block;height:100%;background:var(--brand)}
+  .staffrow .c{width:36px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+  .tcell{border-radius:12px;padding:8px;background:#FBF6EF;text-align:center;border:2px solid transparent}
+  .tcell.full{background:var(--ok-bg);border-color:#B9DEC6}
+  .tcell .tn{font-weight:800}
+  .tcell .tp{font-size:13px;color:var(--muted)}
+  .tcell .tm{font-size:11px;color:var(--bad);margin-top:2px;line-height:1.3}
+  .logitem{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+  .logitem .t{color:var(--muted);font-variant-numeric:tabular-nums;width:64px}
+  .logitem .a{font-weight:700;padding:2px 8px;border-radius:6px;font-size:12px;background:var(--ok-bg);color:var(--ok)}
+  .logitem .a.u{background:#F9DCD7;color:var(--bad)}
+  .logitem .d{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* 結果彈窗 */
+  .sheet{position:fixed;inset:0;background:rgba(30,25,20,.45);display:flex;align-items:flex-end;justify-content:center;z-index:30}
+  .sheet .box{background:#fff;width:100%;max-width:600px;border-radius:24px 24px 0 0;padding:22px 20px 28px;text-align:center;animation:up .18s ease-out}
+  @keyframes up{from{transform:translateY(40px);opacity:.5}}
+  .sheet .headline{font-weight:700;font-size:17px;color:var(--ok)}
+  .sheet.warn .headline{color:var(--warn)}
+  .sheet .warnmsg{background:#FDF2DF;color:#8A5A10;border-radius:12px;padding:10px;margin:8px 0;font-size:15px;font-weight:600}
+  .sheet .num{font-size:64px;font-weight:800;line-height:1.1}
+  .sheet .nm{font-size:20px;font-weight:600;margin-bottom:10px;word-break:break-all}
+  .sheet .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+  .sheet .cell{border-radius:16px;padding:12px}
+  .sheet .cell .k{font-size:14px;color:var(--muted)}
+  .sheet .cell .v{font-size:40px;font-weight:800}
+  .c1{background:var(--ok-bg)}.c1 .v{color:var(--ok)}
+  .c2{background:var(--warn-bg)}.c2 .v{color:var(--brand-d)}
+  .sheet .meta{color:var(--muted);font-size:14px;margin-top:4px}
+  .sheet .note{color:var(--bad);font-weight:700;margin-top:6px}
+  .btn{width:100%;padding:15px;border-radius:14px;font-size:19px;font-weight:700;background:var(--brand);color:#fff;margin-top:14px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.2s;pointer-events:none;z-index:40;white-space:nowrap}
+  .toast.on{opacity:.95}
+  .spinner{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:spin .8s linear infinite;margin:20px auto}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 登入 -->
+  <section id="loginView" class="login">
+    <div class="badge" style="display:inline-block">工作人員系統</div>
+    <h1>金剛家族 x 洋芋片 聖誕派對<br>報到</h1>
+    <div class="hint">請輸入你的三位數密碼</div>
+    <div class="dots" id="dots"><i></i><i></i><i></i></div>
+    <div class="loginerr" id="loginErr"></div>
+    <div class="pad" id="pad">
+      <button>1</button><button>2</button><button>3</button>
+      <button>4</button><button>5</button><button>6</button>
+      <button>7</button><button>8</button><button>9</button>
+      <button class="blank" disabled></button><button>0</button><button data-k="del">⌫</button>
+    </div>
+  </section>
+
+  <!-- 主畫面 -->
+  <section id="appView" class="hide">
+    <div class="top">
+      <span class="who" id="meName"></span><span class="badge" id="meRole"></span>
+      <span class="sync" id="sync"><i></i><span id="syncTxt">即時同步</span></span>
+      <button class="logout" id="logoutBtn">登出</button>
+    </div>
+    <div class="title">金剛家族 x 洋芋片 聖誕派對｜報到</div>
+
+    <div class="tabs hide" id="tabs">
+      <button data-t="overview" class="on">總覽</button>
+      <button data-t="list">名單／報到</button>
+      <button data-t="log">操作紀錄</button>
+    </div>
+
+    <!-- 總覽（管理） -->
+    <div id="overview" class="hide">
+      <div class="panel">
+        <h3>報到進度</h3>
+        <div class="big"><b id="oDone">0</b><span>/ <span id="oTotal">0</span> 組</span></div>
+        <div class="bar"><i id="oBar" style="width:0"></i></div>
+        <div class="sub" style="text-align:left" id="oPct"></div>
+        <div class="kv">
+          <div><b id="oAdults">0</b><small>到場大人</small></div>
+          <div><b id="oKids">0</b><small>到場小孩</small></div>
+          <div><b id="oBands">0</b><small>已發手環</small></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>各工作人員報到數</h3>
+        <div id="oStaff"></div>
+      </div>
+      <div class="panel">
+        <h3>各組報到情況 <small style="color:var(--muted);font-weight:400">已到／應到（組）</small></h3>
+        <div id="oTables"></div>
+      </div>
+    </div>
+
+    <!-- 名單 -->
+    <div id="listView">
+      <div class="stats">
+        <div class="stat"><div class="v" id="sChecked">0</div><div class="k">已報到</div></div>
+        <div class="stat"><div class="v" id="sLeft" style="color:var(--brand-d)">0</div><div class="k">未到</div></div>
+        <div class="stat"><div class="v" id="sMine" style="color:var(--done)">0</div><div class="k">我經手</div></div>
+      </div>
+      <div class="search">
+        <input id="q" type="search" placeholder="編號／名字／桌5" autocomplete="off">
+        <div class="chips" id="chips">
+          <button class="chip on" data-f="none">未報到</button>
+          <button class="chip" data-f="done">已報到</button>
+          <button class="chip" data-f="all">全部</button>
+        </div>
+        <div class="chips gchips hide" id="gchips"></div>
+      </div>
+      <div id="list"><div class="spinner"></div></div>
+    </div>
+
+    <!-- 紀錄（管理） -->
+    <div id="logView" class="hide">
+      <div class="panel"><div id="logList"></div></div>
+    </div>
+  </section>
+</div>
+
+<div class="sheet hide" id="sheet">
+  <div class="box">
+    <div class="headline" id="pHead"></div>
+    <div class="warnmsg hide" id="pWarn"></div>
+    <div class="num" id="pNum"></div>
+    <div class="nm" id="pName"></div>
+    <div class="grid">
+      <div class="cell c1"><div class="k">發手環</div><div class="v" id="pBands"></div></div>
+      <div class="cell c2"><div class="k">午餐桌號</div><div class="v" id="pTable"></div></div>
+    </div>
+    <div class="meta" id="pCounts"></div>
+    <div class="note" id="pNote"></div>
+    <button class="btn" id="nextBtn">下一組</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const pad2 = n => String(n).padStart(2,'0');
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2000);}
+function tk(t){const n=Number(t);return n?n:(t==='素食桌'?900:999);}
+function byTable(a,b){return tk(a.table)-tk(b.table)||a.id-b.id;}
+function tbl(t){return /^\d+$/.test(String(t))?'第 '+t+' 桌':String(t);}
+const API='https://script.google.com/macros/s/AKfycbycxUP4gbZzhI-XAFQTGtwHnO23j0RPtcZuiVQ75XfM03d8XueoOuIOX8jOTqXqkwe17A/exec';
+async function call(fn,...a){
+  let res;
+  try{ res=await fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:a}),credentials:'omit',redirect:'follow',cache:'no-store'}); }
+  catch(e){ throw '連線失敗'; }
+  const j=await res.json();
+  if(!j.ok) throw j.error||'錯誤';
+  return j.r;
+}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function counts(f){const p=['大人 '+f.adults,'小孩 '+f.kids];if(f.babies)p.push('嬰兒 '+f.babies);if(f.seats)p.push('兒童椅 '+f.seats);return p;}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+
+let PIN='', ME=null, fams=[], logs=[], groups=[], gsel='', filter='none', tab='list', ver='', fails=0, busy=new Set();
+
+/* ---------- 登入 ---------- */
+let typed='';
+function drawDots(){[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<typed.length));}
+$('pad').onclick=async e=>{
+  const b=e.target.closest('button'); if(!b||b.disabled) return;
+  $('loginErr').textContent='';
+  if(b.dataset.k==='del'){typed=typed.slice(0,-1);drawDots();return;}
+  if(typed.length>=3) return;
+  typed+=b.textContent; drawDots();
+  if(typed.length===3) tryLogin(typed);
+};
+async function tryLogin(p){
+  try{
+    ME=await call('login',p); PIN=p; lsSet('pin',p); startApp();
+  }catch(e){
+    typed='';drawDots();$('dots').classList.add('shake');setTimeout(()=>$('dots').classList.remove('shake'),400);
+    $('loginErr').textContent=String(e).includes('密碼')?'密碼錯誤，請再試一次':'連線失敗，請再試一次';
+    lsSet('pin',null);
+  }
+}
+$('logoutBtn').onclick=()=>{ lsSet('pin',null); location.reload(); };
+
+/* ---------- 主畫面 ---------- */
+function startApp(){
+  $('loginView').classList.add('hide'); $('appView').classList.remove('hide');
+  $('meName').textContent=ME.name;
+  $('meRole').textContent=ME.role==='admin'?'管理':ME.role==='viewer'?(ME.label||'招待')+'・只能查看':(ME.tables&&ME.tables.length?'負責 '+ME.tables.map(t=>t==='素食桌'?'素食':t).join('、')+' 桌':'工作人員');
+  if(ME.role!=='staff'){ $('meRole').classList.add('admin'); $('tabs').classList.remove('hide'); setTab('overview'); }
+  fullLoad();
+  setInterval(poll,4000);          // 每 4 秒檢查有沒有新的報到
+  setInterval(fullLoad,60000);     // 每分鐘完整重抓一次（包含試算表手動改的內容）
+}
+
+function setTab(t){
+  tab=t;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('overview').classList.toggle('hide',t!=='overview');
+  $('listView').classList.toggle('hide',t!=='list');
+  $('logView').classList.toggle('hide',t!=='log');
+  render();
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button'); if(b) setTab(b.dataset.t);};
+
+function setSync(ok){
+  const s=$('sync');
+  if(ok){fails=0;s.classList.remove('bad');const d=new Date();$('syncTxt').textContent='已同步 '+pad2(d.getHours())+':'+pad2(d.getMinutes())+':'+pad2(d.getSeconds());}
+  else if(++fails>=2){s.classList.add('bad');$('syncTxt').textContent='連線中斷';}
+}
+
+async function fullLoad(){
+  try{ const d=await call('getData',PIN); fams=d.fams||[]; logs=d.log||[]; groups=d.groups||[]; ver=d.ver; setSync(true); render(); }
+  catch(e){ if(String(e).includes('密碼')){lsSet('pin',null);location.reload();} setSync(false); toast('讀取名單失敗：'+String(e).slice(0,80)); }
+}
+async function poll(){
+  try{ const v=await call('version'); setSync(true); if(v!==ver) fullLoad(); }
+  catch(e){ setSync(false); }
+}
+
+function render(){
+  const done=fams.filter(f=>f.checkedAt);
+  $('sChecked').textContent=done.length+'/'+fams.length;
+  $('sLeft').textContent=fams.length-done.length;
+  $('sMine').textContent=done.filter(f=>f.by===ME.name).length;
+  if(tab==='list') renderList(done);
+  if(tab==='overview') renderOverview(done);
+  if(tab==='log') renderLog();
+}
+
+function renderList(done){
+  const q=$('q').value.trim().toLowerCase();
+  let rows=fams;
+  if(q){
+    const m=q.match(/^桌\s*(\d+)$/);
+    rows=m?fams.filter(f=>f.table===m[1]):q==='素'||q==='素食'||q==='素食桌'?fams.filter(f=>f.table==='素食桌')
+          :fams.filter(f=>String(f.id)===q.replace(/^0+/,'')||f.line.toLowerCase().includes(q)||f.kidNames.toLowerCase().includes(q)||f.adultNames.toLowerCase().includes(q));
+    const qi=q.replace(/^0+/,'');
+    rows=rows.slice().sort((a,b)=>((String(b.id)===qi)-(String(a.id)===qi))||byTable(a,b));
+  }else if(filter==='none') rows=fams.filter(f=>!f.checkedAt);
+  else if(filter==='done') rows=done.slice();
+  const isAdmin=ME.role!=='staff', viewer=ME.role==='viewer';
+  if(isAdmin){ renderGChips(); if(gsel&&!q) rows=rows.filter(f=>groupOf(f)===gsel); }
+  if(!q) rows=rows.slice().sort(isAdmin?((a,b)=>gIdx(a)-gIdx(b)||byTable(a,b)):byTable);
+
+  const list=$('list'); list.innerHTML='';
+  if(!rows.length){list.innerHTML='<div class="empty">'+(q?'找不到符合的家庭':(filter==='none'?'🎉 全部都報到了':'目前沒有'))+'</div>';return;}
+  let lastT=null;
+  rows.forEach(f=>{
+    const key=(isAdmin?groupOf(f)+'|':'')+f.table;
+    if(key!==lastT){ lastT=key; const g=document.createElement('div'); g.className='tgh';
+      const same=x=>x.table===f.table&&(!isAdmin||groupOf(x)===groupOf(f));
+      const tf=fams.filter(same), got=tf.filter(x=>x.checkedAt).length;
+      g.innerHTML='<span>'+(isAdmin?'<i class="gp">'+esc(groupOf(f))+'組</i>':'')+esc(f.table?tbl(f.table):'未排桌')+'</span><small>已到 '+got+'／'+tf.length+' 家</small>'; list.appendChild(g); }
+    const isDone=!!f.checkedAt;
+    const el=document.createElement('div'); el.className='row'+(isDone?' s-done':'');
+    el.innerHTML='<div class="n">'+pad2(f.id)+'</div><div class="info">'+
+      '<div class="ln">'+esc(f.line||'（未填）')+'</div>'+
+      (f.adultNames?'<div class="kn">大人：'+esc(f.adultNames)+'</div>':'')+(f.kidNames?'<div class="kn">小孩：'+esc(f.kidNames)+'</div>':'')+
+      '<div class="ct">'+counts(f).join('・')+'</div>'+
+      (f.table?'<span class="tb">'+esc(tbl(f.table))+'</span>':'')+
+      (f.note?'<div class="nt">⚠ '+esc(f.note)+'</div>':'')+
+      (isDone?'<div class="st">✔ '+f.checkedAt+' 由 '+esc(f.by||'—')+' 報到</div>':'')+
+      '</div><div class="act"></div>';
+    const act=el.querySelector('.act');
+    if(isDone){
+      const s=document.createElement('div'); s.className='bandsDone'; s.innerHTML='<b>'+f.bands+'</b>已發手環';
+      s.onclick=()=>popup(f,false);
+      if(viewer) act.append(s); else act.append(s, holdButton(f));
+    }else if(viewer){
+      const s=document.createElement('div'); s.className='notyet'; s.textContent='未報到'; act.append(s);
+    }else{
+      const b=document.createElement('button'); b.className='go';
+      b.innerHTML='<b>'+f.bands+'</b>報到及領取'; b.disabled=busy.has(f.id);
+      b.onclick=()=>doCheckIn(f,b);
+      act.append(b);
+    }
+    list.appendChild(el);
+  });
+}
+
+/* 長按 1 秒取消報到 */
+function holdButton(f){
+  const h=document.createElement('button'); h.className='hold'; h.innerHTML='<span>長按 1 秒取消</span>';
+  let timer=null;
+  const start=e=>{ e.preventDefault(); h.classList.add('pressing'); buzz(20);
+    timer=setTimeout(()=>{ h.classList.remove('pressing'); buzz([60,40,60]); doUndo(f); },1000); };
+  const stop=()=>{ if(timer){clearTimeout(timer);timer=null;} if(h.classList.contains('pressing')){h.classList.remove('pressing');toast('要按住 1 秒才會取消');} };
+  h.addEventListener('pointerdown',start);
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>h.addEventListener(ev,stop));
+  h.addEventListener('contextmenu',e=>e.preventDefault());
+  return h;
+}
+
+async function doCheckIn(f,btn){
+  if(busy.has(f.id)) return;
+  busy.add(f.id);
+  const d=new Date(), backup={checkedAt:f.checkedAt,by:f.by};
+  f.checkedAt=pad2(d.getHours())+':'+pad2(d.getMinutes()); f.by=ME.name;   // 先顯示完成，背景寫入試算表
+  buzz(80); popup(f,false); render();
+  try{
+    const r=await call('checkIn',PIN,f.id);
+    Object.assign(f,r.fam);
+    if(!r.ok){ buzz([100,60,100]); popup(f,true); }
+  }catch(e){ Object.assign(f,backup); $('sheet').classList.add('hide'); toast('⚠ '+pad2(f.id)+' 報到沒有成功，請再按一次'); }
+  finally{ busy.delete(f.id); render(); }
+}
+
+async function doUndo(f){
+  const backup={checkedAt:f.checkedAt,by:f.by};
+  f.checkedAt=''; f.by=''; toast('已取消 '+pad2(f.id)+' 的報到'); render();   // 先顯示，背景寫入
+  try{ const r=await call('undoCheckIn',PIN,f.id); Object.assign(f,r.fam); render(); }
+  catch(e){ Object.assign(f,backup); render(); toast('⚠ 取消沒有成功，請再試一次'); }
+}
+
+function popup(f,already){
+  $('sheet').classList.toggle('warn',already);
+  $('pHead').textContent=already?'⚠ 這組已經報到過了':(f.by===ME.name&&!already?'✅ 報到完成':'✔ 已報到');
+  $('pWarn').classList.toggle('hide',!already);
+  $('pWarn').textContent=already?(f.checkedAt+' 已由「'+(f.by||'—')+'」報到，請確認手環是否已發過'):'';
+  $('pNum').textContent=pad2(f.id);
+  $('pName').textContent=f.line;
+  $('pBands').textContent=f.bands+' 條';
+  $('pTable').textContent=f.table?tbl(f.table):'—';
+  $('pCounts').textContent=counts(f).join('・')+(f.adultNames?'　大人：'+f.adultNames:'')+(f.kidNames?'　小孩：'+f.kidNames:'');
+  $('pNote').textContent=f.note?'⚠ '+f.note:'';
+  $('sheet').classList.remove('hide');
+}
+$('nextBtn').onclick=()=>{ $('sheet').classList.add('hide'); $('q').value=''; $('q').blur(); render(); };
+
+$('q').addEventListener('input',()=>render());
+$('chips').onclick=e=>{const c=e.target.closest('.chip'); if(!c) return;
+  filter=c.dataset.f; document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c)); $('q').value=''; render();};
+
+
+/* ---------- 分組（管理） ---------- */
+const STAFF_MAX=10, SELF_ID=5;     // 01～10 是工作人員家庭；05 是 Queena 自己家
+function groupOf(f){
+  if(f.id<=STAFF_MAX) return '工作人員';
+  const g=groups.find(g=>g.tables.indexOf(String(f.table))>=0);
+  return g?g.name:'未分組';
+}
+function groupNames(){ return ['工作人員'].concat(groups.map(g=>g.name)); }
+function gIdx(f){ const i=groupNames().indexOf(groupOf(f)); return i<0?99:i; }
+function renderGChips(){
+  const box=$('gchips'); if(ME.role==='staff'){box.classList.add('hide');return;}
+  box.classList.remove('hide');
+  const names=[''].concat(groupNames());
+  box.innerHTML=names.map(n=>'<button class="chip'+(n===gsel?' on':'')+'" data-g="'+esc(n)+'">'+(n?esc(n)+'組':'全部組別')+'</button>').join('');
+}
+$('gchips').onclick=e=>{const c=e.target.closest('.chip'); if(!c) return; gsel=c.dataset.g; render();};
+
+/* ---------- 管理：總覽 ---------- */
+function renderOverview(done){
+  const total=fams.length, n=done.length;
+  $('oDone').textContent=n; $('oTotal').textContent=total;
+  $('oBar').style.width=(total?n/total*100:0)+'%';
+  const ta=fams.reduce((s,f)=>s+f.adults,0), tk=fams.reduce((s,f)=>s+f.kids,0), tb=fams.reduce((s,f)=>s+f.bands,0);
+  const a=done.reduce((s,f)=>s+f.adults,0), k=done.reduce((s,f)=>s+f.kids,0), b=done.reduce((s,f)=>s+f.bands,0);
+  $('oPct').textContent=(total?Math.round(n/total*100):0)+'%　還有 '+(total-n)+' 組未到';
+  $('oAdults').innerHTML=a+'<small style="font-size:13px;color:var(--muted)"> /'+ta+'</small>';
+  $('oKids').innerHTML=k+'<small style="font-size:13px;color:var(--muted)"> /'+tk+'</small>';
+  $('oBands').innerHTML=b+'<small style="font-size:13px;color:var(--muted)"> /'+tb+'</small>';
+
+  const by={}; done.forEach(f=>{const w=f.by||'—'; by[w]=(by[w]||0)+1;});
+  const arr=Object.entries(by).sort((x,y)=>y[1]-x[1]); const mx=Math.max(1,...arr.map(x=>x[1]));
+  $('oStaff').innerHTML=arr.length?arr.map(([w,c])=>'<div class="staffrow"><span class="nm">'+esc(w)+'</span><span class="sb"><i style="width:'+(c/mx*100)+'%"></i></span><span class="c">'+c+'</span></div>').join('')
+    :'<div class="sub" style="text-align:left">還沒有人報到</div>';
+
+  $('oTables').innerHTML=groupNames().map(g=>{
+    const gf=fams.filter(f=>groupOf(f)===g&&!(g==='工作人員'&&f.id===SELF_ID));
+    if(!gf.length) return '';
+    const got=gf.filter(f=>f.checkedAt).length, miss=gf.filter(f=>!f.checkedAt).sort(byTable);
+    const me=g==='工作人員'?fams.find(f=>f.id===SELF_ID):null;
+    return '<div class="grp'+(miss.length?'':' full')+'"><div class="gh"><span>'+esc(g)+'組'+(g==='工作人員'?'<small style="font-size:12px;color:var(--muted);font-weight:600">（Queena 負責）</small>':'')+'</span><small>'+got+' / '+gf.length+' 組</small></div>'+
+      '<div class="gbar"><i style="width:'+(got/gf.length*100)+'%"></i></div>'+
+      (miss.length?'<div class="gm">還沒來：'+miss.map(f=>'<b>'+pad2(f.id)+'</b> '+esc(f.line)).join('、')+'</div>':'<div class="gm" style="color:var(--ok);font-weight:700">✔ 全部到齊</div>')+
+      (me?'<div class="self">＋ 自己家 '+pad2(me.id)+' '+esc(me.line)+'：'+(me.checkedAt?'已報到 '+me.checkedAt:'未報到')+'</div>':'')+'</div>';
+  }).join('')||'<div class="sub" style="text-align:left">人員分頁還沒設定負責桌號。</div>';
+}
+
+/* ---------- 管理：紀錄 ---------- */
+function renderLog(){
+  $('logList').innerHTML=logs.length?logs.map(l=>'<div class="logitem"><span class="t">'+esc(l.t)+'</span><span class="a'+(l.act==='報到'?'':' u')+'">'+esc(l.act)+'</span><span class="d">'+
+    pad2(l.id)+' '+esc(l.line)+'<br><small style="color:var(--muted)">by '+esc(l.who)+'</small></span></div>').join('')
+    :'<div class="empty">還沒有任何操作</div>';
+}
+
+/* 自動登入 */
+const saved=lsGet('pin');
+if(saved) tryLogin(saved);
+</script>
+</body>
+</html>
